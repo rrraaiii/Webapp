@@ -9,13 +9,13 @@ import (
 func renderTemplate(w http.ResponseWriter, tmpl string, data interface{}) { 
   t, err := template.ParseFiles(tmpl + ".html")
   if err != nil{
-      http.Error(w, err.Error() http.StatusInternalServerError) 
+      http.Error(w, err.Error(), http.StatusInternalServerError) 
       return
   }
   t.Execute(w, data)
 }
 
-func homeHandler(w http.ResponseWriter, r *htpp.Request) {
+func homeHandler(w http.ResponseWriter, r *http.Request) {
      renderTemplate(w, "Index", nil)
 }
 
