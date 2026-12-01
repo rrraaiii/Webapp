@@ -29,7 +29,7 @@ func helloHandler(w http.ResponseWriter, r *http.Request) {
      renderTemplate(w, "Hello", map[string]string{"name": name})
 }
 
-func main() 
+func main() {
      r =: mux.NewRouter()
      r.HandlerFunc("/", homeHandler)
      r.HandlerFunc("/about", aboutHandler)
