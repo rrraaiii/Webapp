@@ -26,14 +26,14 @@ func aboutHandler(w http.ResponseWriter, r *http.Request) {
 func helloHandler(w http.ResponseWriter, r *http.Request) { 
      vars := mux.Vars(r)
      name := vars["name"] 
-     renderTemplate(w, "Hello", map[string]string{"name": name})
+     renderTemplate(w, "hello", map[string]string{"name": name})
 }
 
 func main() {
-     r =: mux.NewRouter()
+     r  =: mux.NewRouter()
      r.HandlerFunc("/", homeHandler)
      r.HandlerFunc("/about", aboutHandler)
-     r.HandlerFunc("/Hello/{name}", helloHandler)
+     r.HandlerFunc("/hello/{name}", helloHandler)
 
      http.ListenAndServer(":8080", r)
 }
