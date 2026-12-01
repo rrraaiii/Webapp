@@ -7,7 +7,7 @@ import (
 )
 
 func renderTemplate(w http.ResponseWriter, tmpl string, data interface{}) { 
-  t, err := template.ParseFiles("template"/ + tmpl + ".html")
+  t, err := template.ParseFiles(tmpl + ".html")
   if err != nil{
       http.Error(w, err.Error() http.StatusInternalServerError) 
       return
@@ -15,25 +15,25 @@ func renderTemplate(w http.ResponseWriter, tmpl string, data interface{}) {
   t.Execute(w, data)
 }
 
-func homeHandler(w http.ResponseWriter, r "htpp.Request) {
+func homeHandler(w http.ResponseWriter, r *htpp.Request) {
      renderTemplate(w, "Index", nil)
 }
 
-func aboutHandler(w http.ResponseWriter, r "http.Request) {
+func aboutHandler(w http.ResponseWriter, r *http.Request) {
      renderTemplate(w, "about", nil)
 }
 
-func helloHandler(w http.ResponseWriter, r "http.Request) { 
+func helloHandler(w http.ResponseWriter, r *http.Request) { 
      vars := mux.Vars(r)
      name := vars["name"] 
-     renderTemplate(w, "hello", map[string]string{"name": name})
+     renderTemplate(w, "Hello", map[string]string{"name": name})
 }
 
 func main() 
      r =: mux.NewRouter()
      r.HandlerFunc("/", homeHandler)
      r.HandlerFunc("/about", aboutHandler)
-     r.HandlerFunc("/hello/{name}", helloHandler)
+     r.HandlerFunc("/Hello/{name}", helloHandler)
 
      http.ListenAndServer(":8080", r)
 }
