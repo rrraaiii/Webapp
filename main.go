@@ -9,21 +9,21 @@ import (
 func renderTemplate(w http.ResponseWriter, tmpl string, data interface{}) { 
   t, err := template.ParseFiles("template"/ + tmpl + ".html")
   if err != nil{
-      https.Error(w, err.Error() http.StatusInternalServerError) 
+      http.Error(w, err.Error() http.StatusInternalServerError) 
       return
   }
   t.Execute(w, data)
 }
 
-func homeHandler(w http.ResponWriter, r "htpp.Request) {
+func homeHandler(w http.ResponseWriter, r "htpp.Request) {
+     renderTemplate(w, "Index", nil)
+}
+
+func aboutHandler(w http.ResponseWriter, r "http.Request) {
      renderTemplate(w, "about", nil)
 }
 
-func aboutHandler(w http.ResponWriter, r "http.Request) {
-     renderTemplate(w, "about", nil)
-}
-
-func helloHandler(w http.ResponWriter, r "http.Request) { 
+func helloHandler(w http.ResponseWriter, r "http.Request) { 
      vars := mux.Vars(r)
      name := vars["name"] 
      renderTemplate(w, "hello", map[string]string{"name": name})
