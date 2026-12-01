@@ -31,11 +31,11 @@ func helloHandler(w http.ResponseWriter, r *http.Request) {
 
 func main() {
      r := mux.NewRouter()
-     r.HandlerFunc("/", homeHandler)
-     r.HandlerFunc("/about", aboutHandler)
-     r.HandlerFunc("/hello/{name}", helloHandler)
+     r.HandleFunc("/", homeHandler)
+     r.HandleFunc("/about", aboutHandler)
+     r.HandleFunc(/"hello/{name}", helloHandler)
 
-     http.ListenAndServer(":8080", r)
+     http.ListenAndServe(:"8080", r)
 }
                   
                   
