@@ -33,9 +33,9 @@ func main() {
      r := mux.NewRouter()
      r.HandleFunc("/", homeHandler)
      r.HandleFunc("/about", aboutHandler)
-     r.HandleFunc(/"hello/{name}", helloHandler)
+     r.HandleFunc("/hello/{name}", helloHandler)
 
-     http.ListenAndServe(:"8080", r)
+     http.ListenAndServe(":8080", r)
 }
                   
                   
